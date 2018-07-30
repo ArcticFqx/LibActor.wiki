@@ -1,0 +1,85 @@
+# Notes
+Lua files will be referred to as a package in this function reference.  
+Package `lua.main` refers to `lua/main.lua` in your chart folder.
+
+# Reference
+
+## [libactor](#libactor)
+Available as a convenience function.  
+Hides the actor and puts the actor to sleep forever. 
+```xml
+<Layer InitCommand="%libactor" />
+```
+
+## [libactor.Init](#libactor-init)
+Runs the `Init` function in the package referred to by the `Name` parameter.  
+Unless you return `false`, it will also auto enable `UpdateCommand` if an `Update` function is available.
+```xml
+<Layer 
+    Name="lua.main" 
+    InitCommand="%libactor.Init" 
+/>
+```
+
+## [libactor.Update](#libactor-update)
+Runs the Update function in the package referred to by the `Name` parameter.  
+It will keep UpdateCommand alive until you return `false`.  
+```xml
+<Layer 
+    Name="lua.main" 
+    OnUpdate="%libactor.Update" 
+/>
+```
+
+## [libactor.OnAnything](#libactor-on-anything)
+Will run the function given by your own `OnAnything` command.  
+For example, if you give the command `OnHello`, it will run the function `Hello` in the current package.  
+This works for both Commands and Messages.
+```xml
+<!-- Notice how we can call OnInit without the side effects of libactor.Init -->
+<Layer Name="lua.main"
+    InitCommand="%libactor.OnInit"
+    WalkCommand="%libactor.OnWalk"
+    SignalMessageCommand="%libactor.OnSignal"
+/>
+```
+
+## [libactor.On.Anything['path']](#libactor-on-anything-path)
+Same as the above, but with a redirect to another package, even if the actor Name is different.  
+For example, `libactor.On.Hello['lua.other']` will run function `Hello` in package `lua.other`.  
+```xml
+<Layer Name="lua.main"
+    HelloCommand="%libactor.On.Hello['lua.other']"
+/>
+```
+
+## [libactor.Check('path')](#libactor-check)
+Intended for the `Condition` parameter.  
+Will load and run the function `Check` in the package given by the path.  
+The function must return either true or false.  
+```xml
+<Layer Condition="libactor.Check('lua.main')" />
+```
+
+## [libactor.DevMode](#libactor-devmode)
+Enables DevMode.  
+Intended for the `Condition` parameter of the main `ActorFrame`.  
+
+It works internally by wrapping all its own functions inside an xpcall, which should prevent in most cases the game from crashing and just notify you that an error has happened. This will allow you to correct your error and just restart the song instead of having to restart the entire game.  
+
+Look in the console/log to see what the error is.  
+```xml
+<ActorFrame Condition="libactor.DevMode" >
+    <!-- Your mods here -->
+</ActorFrame>
+```
+
+## [libactor.Refresh](#libactor-refresh)
+Intended for the `Condition` parameter of the main `ActorFrame`.  
+Clears all libactor's internal caches.  
+If you have just loaded libactor, you don't have to do this.  
+```xml
+<ActorFrame Condition="libactor.Refresh" >
+    <!-- Your mods here -->
+</ActorFrame>
+```
