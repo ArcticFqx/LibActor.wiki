@@ -48,7 +48,7 @@ This works for both Commands and Messages.
 Same as the above, but with a redirect to another package, even if the actor Name is different.  
 For example, `libactor.On.Hello['lua.other']` will run function `Hello` in package `lua.other`.  
 ```xml
-<Layer Name="lua.main"
+<Layer Name="Steve"
     HelloCommand="%libactor.On.Hello['lua.other']"
 />
 ```
