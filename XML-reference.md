@@ -65,9 +65,9 @@ The function must return either true or false.
 Enables DevMode.  
 Intended for the `Condition` parameter of the main `ActorFrame`.  
 
-It works internally by wrapping all its own functions inside an xpcall, which should prevent in most cases the game from crashing and just notify you that an error has happened. This will allow you to correct your error and just restart the song instead of having to restart the entire game.  
+It works internally by wrapping all its own functions inside an xpcall, which should prevent in most cases the game from crashing and just notify you that an error has happened. This will allow you to correct your error and just restart the song instead of having to restart the entire game. Look in the console/log to see what the error is.  
 
-Look in the console/log to see what the error is.  
+Remember to remove this flag once you release your chart.
 ```xml
 <ActorFrame Condition="libactor.DevMode" >
     <!-- Your mods here -->
