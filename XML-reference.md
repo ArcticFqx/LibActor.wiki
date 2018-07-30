@@ -53,7 +53,7 @@ For example, `libactor.On.Hello['lua.other']` will run function `Hello` in packa
 />
 ```
 
-## [libactor.Check('path')](#libactorcheck)
+## [libactor.Check('path')](#libactorcheckpath)
 Intended for the `Condition` parameter.  
 Will load and run the function `Check` in the package given by the path.  
 The function must return either true or false.  
