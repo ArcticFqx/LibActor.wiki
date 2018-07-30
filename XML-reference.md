@@ -11,7 +11,7 @@ Hides the actor and puts the actor to sleep forever.
 <Layer InitCommand="%libactor" />
 ```
 
-## [libactor.Init](#libactor-init)
+## [libactor.Init](#libactorinit)
 Runs the `Init` function in the package referred to by the `Name` parameter.  
 Unless you return `false`, it will also auto enable `UpdateCommand` if an `Update` function is available.
 ```xml
@@ -21,7 +21,7 @@ Unless you return `false`, it will also auto enable `UpdateCommand` if an `Updat
 />
 ```
 
-## [libactor.Update](#libactor-update)
+## [libactor.Update](#libactorupdate)
 Runs the Update function in the package referred to by the `Name` parameter.  
 It will keep UpdateCommand alive until you return `false`.  
 ```xml
@@ -31,7 +31,7 @@ It will keep UpdateCommand alive until you return `false`.
 />
 ```
 
-## [libactor.OnAnything](#libactor-on-anything)
+## [libactor.OnAnything](#libactoronanything)
 Will run the function given by your own `OnAnything` command.  
 For example, if you give the command `OnHello`, it will run the function `Hello` in the current package.  
 This works for both Commands and Messages.
@@ -44,7 +44,7 @@ This works for both Commands and Messages.
 />
 ```
 
-## [libactor.On.Anything['path']](#libactor-on-anything-path)
+## [libactor.On.Anything['path']](#libactoronanythingpath)
 Same as the above, but with a redirect to another package, even if the actor Name is different.  
 For example, `libactor.On.Hello['lua.other']` will run function `Hello` in package `lua.other`.  
 ```xml
@@ -53,7 +53,7 @@ For example, `libactor.On.Hello['lua.other']` will run function `Hello` in packa
 />
 ```
 
-## [libactor.Check('path')](#libactor-check)
+## [libactor.Check('path')](#libactorcheck)
 Intended for the `Condition` parameter.  
 Will load and run the function `Check` in the package given by the path.  
 The function must return either true or false.  
@@ -61,7 +61,7 @@ The function must return either true or false.
 <Layer Condition="libactor.Check('lua.main')" />
 ```
 
-## [libactor.DevMode](#libactor-devmode)
+## [libactor.DevMode](#libactordevmode)
 Enables DevMode.  
 Intended for the `Condition` parameter of the main `ActorFrame`.  
 
@@ -74,7 +74,7 @@ Remember to remove this flag once you release your chart.
 </ActorFrame>
 ```
 
-## [libactor.Refresh](#libactor-refresh)
+## [libactor.Refresh](#libactorrefresh)
 Intended for the `Condition` parameter of the main `ActorFrame`.  
 Clears all libactor's internal caches.  
 If you have just loaded libactor, you don't have to do this.  
