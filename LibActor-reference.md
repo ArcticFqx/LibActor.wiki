@@ -22,6 +22,7 @@ Available as a convenience function.
 Hides the actor and puts the actor to sleep forever.  
 You want to do this to keep all other actors in your XML alive throughout the duration of your modded chart.
 ```xml
+<!-- "I may be sleeping, but I preserve the world." ~TaroNuke -->
 <Layer InitCommand="%libactor" />
 ```
 
