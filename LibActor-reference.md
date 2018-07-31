@@ -5,7 +5,7 @@ Package `lua.main` refers to `lua/main.lua` in your chart folder.
 
 # Lua reference
 
-## [libactor.Require ( 'path' )](#libactorrequire--string-path-)
+## [libactor.Require('path')](#libactorrequire--string-path-)
 Loads and executes the package given by the path.  
 It uses the chart folder as the root path.  
 The format can be in either `folder.file` or `folder/file`, both works.  
