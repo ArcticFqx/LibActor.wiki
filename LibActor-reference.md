@@ -44,8 +44,8 @@ It will keep UpdateCommand alive until you return `false`.
 />
 ```
 
-## [libactor.OnAnything](#libactoronanything)
-Will run the function given by your own `OnAnything` command.  
+## [libactor.On*Anything*](#libactoronanything)
+Will run the function given by your own `On*Anything*` command.  
 For example, if you give the command `OnHello`, it will run the function `Hello` in the current package.  
 This works for both Commands and Messages.
 ```xml
@@ -58,7 +58,7 @@ This works for both Commands and Messages.
 />
 ```
 
-## [libactor.On.Anything['path']](#libactoronanythingpath)
+## [libactor.On.*Anything*['path']](#libactoronanythingpath)
 Same as the above, but with a redirect to another package, even if the actor Name is different.  
 For example, `libactor.On.Hello['lua.other']` will run function `Hello` in package `lua.other`.  
 ```xml
