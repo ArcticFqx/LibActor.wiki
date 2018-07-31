@@ -37,7 +37,7 @@ Unless you return `false`, it will also auto enable `UpdateCommand` if an `Updat
 
 ## [libactor.Update](#libactorupdate)
 Runs the Update function in the package referred to by the `Name` parameter.  
-It will keep UpdateCommand alive until you return `false`.  
+It will keep running UpdateCommand indefinitely. Please note that you can also stop the command earlier by returning *false* inside it.  
 ```xml
 <Layer 
     Name="lua.main" 
