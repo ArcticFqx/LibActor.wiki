@@ -2,7 +2,7 @@
 Lua files will be referred to as a package in this function reference.  
 Package `lua.main` refers to `lua/main.lua` in your chart folder.
 
-# Reference
+# XML reference
 
 ## [libactor](#libactor)
 Available as a convenience function.  
@@ -37,7 +37,8 @@ For example, if you give the command `OnHello`, it will run the function `Hello`
 This works for both Commands and Messages.
 ```xml
 <!-- Notice how we can call OnInit without the side effects of libactor.Init -->
-<Layer Name="lua.main"
+<Layer 
+    Name="lua.main"
     InitCommand="%libactor.OnInit"
     WalkCommand="%libactor.OnWalk"
     SignalMessageCommand="%libactor.OnSignal"
@@ -48,7 +49,8 @@ This works for both Commands and Messages.
 Same as the above, but with a redirect to another package, even if the actor Name is different.  
 For example, `libactor.On.Hello['lua.other']` will run function `Hello` in package `lua.other`.  
 ```xml
-<Layer Name="Steve"
+<Layer 
+    Name="Steve"
     HelloCommand="%libactor.On.Hello['lua.other']"
 />
 ```
@@ -82,4 +84,16 @@ If you have just loaded libactor, you don't have to do this.
 <ActorFrame Condition="libactor.Refresh" >
     <!-- Your mods here -->
 </ActorFrame>
+```
+
+# Lua reference
+
+## [libactor.Require ( string path )](#libactorrequire--string-path-)
+Loads and executes the package given by the path.
+It uses the chart folder as the root path.
+The format can be in either `folder.file` or `folder/file`, both works.
+The result of the execution is cached, any subsequent calls to `libactor.Require` will return the cached results.
+```lua
+libactor.Require("librar")
+local results = libactor.Require("somefolder.otherlibrary")
 ```
