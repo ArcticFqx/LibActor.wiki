@@ -94,6 +94,6 @@ It uses the chart folder as the root path.
 The format can be in either `folder.file` or `folder/file`, both works.
 The result of the execution is cached, any subsequent calls to `libactor.Require` will return the cached results.
 ```lua
-libactor.Require("librar")
+libactor.Require("library")
 local results = libactor.Require("somefolder.otherlibrary")
 ```
