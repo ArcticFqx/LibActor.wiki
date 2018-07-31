@@ -2,6 +2,19 @@
 Lua files will be referred to as a package in this function reference.  
 Package `lua.main` refers to `lua/main.lua` in your chart folder.
 
+
+# Lua reference
+
+## [libactor.Require ( string path )](#libactorrequire--string-path-)
+Loads and executes the package given by the path.  
+It uses the chart folder as the root path.  
+The format can be in either `folder.file` or `folder/file`, both works.  
+The result of the execution is cached, any subsequent calls to `libactor.Require` will return the cached results.  
+```lua
+libactor.Require("library")
+local results = libactor.Require("somefolder.otherlibrary")
+```
+
 # XML reference
 
 ## [libactor](#libactor)
@@ -84,16 +97,4 @@ If you have just loaded libactor, you don't have to do this.
 <ActorFrame Condition="libactor.Refresh" >
     <!-- Your mods here -->
 </ActorFrame>
-```
-
-# Lua reference
-
-## [libactor.Require ( string path )](#libactorrequire--string-path-)
-Loads and executes the package given by the path.
-It uses the chart folder as the root path.
-The format can be in either `folder.file` or `folder/file`, both works.
-The result of the execution is cached, any subsequent calls to `libactor.Require` will return the cached results.
-```lua
-libactor.Require("library")
-local results = libactor.Require("somefolder.otherlibrary")
 ```
