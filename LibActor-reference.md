@@ -45,7 +45,7 @@ It will keep UpdateCommand alive until you return `false`.
 ```
 
 ## [libactor.On*Anything*](#libactoronanything)
-Will run the function given by your own `On*Anything*` command.  
+Will run the function given by your own `On<Anything>` command.  
 For example, if you give the command `OnHello`, it will run the function `Hello` in the current package.  
 This works for both Commands and Messages.
 ```xml
